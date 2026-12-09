@@ -228,7 +228,7 @@ for (const [sx, sz] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) {
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.3;
+renderer.toneMappingExposure = 1.55;
 
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
@@ -241,6 +241,13 @@ fill.position.set(-8, 3, 4);
 scene.add(fill);
 scene.add(key);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f96, 0.6));
+// 어두운 배경에서 검은 본체 윤곽이 보이도록 뒤쪽 윤곽 조명
+const rim = new THREE.DirectionalLight(0xcfe0ff, 2.4);
+rim.position.set(-7, 6, -9);
+scene.add(rim);
+const rim2 = new THREE.DirectionalLight(0xffffff, 1.2);
+rim2.position.set(8, 2, -6);
+scene.add(rim2);
 
 // 바닥 그림자 (부드러운 원형)
 const shadow = new THREE.Mesh(
@@ -273,6 +280,7 @@ const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
 camera.position.set(0, -0.4, 22);
 
 let ry = 0.75, rx = 0.2;
+let dragging = false, lastX = 0, lastY = 0;
 
 function draw() {
   spin.rotation.y = ry;
@@ -281,14 +289,32 @@ function draw() {
 }
 
 function resize() {
-  const size = stage.clientWidth;
-  renderer.setSize(size, size, false);
+  const w = stage.clientWidth, h = stage.clientHeight || w;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  // 가로로 넓은 무대에서도 본체 크기가 비슷하게 보이도록
+  camera.position.z = 22 * Math.max(1, 1 / (w / h)) * (w / h > 1.4 ? 0.92 : 1);
+  camera.updateProjectionMatrix();
   draw();
 }
 new ResizeObserver(resize).observe(stage);
 
+// 손대지 않을 때는 천천히 돈다 (움직임 줄이기 설정이면 멈춤)
+const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let idleAt = 0, visible = true;
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
+function idle(t) {
+  if (!still && visible && !dragging && t - idleAt > 2500) {
+    ry += 0.0028;
+    draw();
+  }
+  requestAnimationFrame(idle);
+}
+requestAnimationFrame(idle);
+
 // ---------- 드래그 회전 ----------
-let dragging = false, lastX = 0, lastY = 0;
+lastX = 0; lastY = 0;
 
 stage.addEventListener("pointerdown", (e) => {
   dragging = true;
@@ -309,6 +335,7 @@ stage.addEventListener("pointermove", (e) => {
 
 function stop() {
   dragging = false;
+  idleAt = performance.now();
   stage.classList.remove("dragging");
 }
 stage.addEventListener("pointerup", stop);
