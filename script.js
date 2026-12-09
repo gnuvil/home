@@ -274,12 +274,27 @@ async function fillShowcase() {
   // 빚다
   const b = data.bitda || {};
   fillImage($("#bitda-in"), b.input, "빚다 입력 그림");
+  const extras = $("#bitda-extras");
+  if (extras && (b.extras || []).length) {
+    extras.innerHTML = b.extras.map((x) => `<figure><img src="${esc(x.src)}" alt="빚다 추가 입력: ${esc(x.label)}" loading="lazy"><figcaption class="mono">${esc(x.label)}</figcaption></figure>`).join("");
+  }
   if (b.model) {
     const outSlot = $("#bitda-out");
     try {
       await loadModelViewer();
       outSlot.classList.add("filled");
-      outSlot.innerHTML = `<model-viewer src="${esc(b.model)}" ${b.poster ? `poster="${esc(b.poster)}"` : ""} alt="빚다로 만든 3D 모델" camera-controls camera-orbit="90deg 78deg auto" auto-rotate auto-rotate-delay="2500" rotation-per-second="20deg" interaction-prompt="none" shadow-intensity="0.8" exposure="1.05" environment-image="neutral" loading="lazy"></model-viewer>`;
+      outSlot.innerHTML = `<model-viewer src="${esc(b.model)}" ${b.poster ? `poster="${esc(b.poster)}"` : ""} alt="빚다로 만든 3D 모델" camera-controls camera-orbit="${esc(b.orbit || "0deg 78deg auto")}" auto-rotate-delay="2500" rotation-per-second="20deg" interaction-prompt="none" shadow-intensity="0.8" exposure="1.05" environment-image="neutral" loading="lazy"></model-viewer>`;
+      // 처음 보일 때 정면에서부터 천천히 돌기 시작 (화면 밖에서 미리 돌아가 있지 않게)
+      const mv = outSlot.querySelector("model-viewer");
+      const startSpin = () => {
+        new IntersectionObserver((entries, obs) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          obs.disconnect();
+          mv.resetTurntableRotation(0);
+          if (!reduceMotion) mv.autoRotate = true;
+        }, { threshold: 0.4 }).observe(mv);
+      };
+      if (mv.loaded) startSpin(); else mv.addEventListener("load", startSpin, { once: true });
     } catch (e) {
       fillImage(outSlot, b.poster, "빚다로 만든 3D 모델");
     }

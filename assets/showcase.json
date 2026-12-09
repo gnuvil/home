@@ -23,15 +23,16 @@
     }
   ],
   "bitda": {
-    "input": "assets/ai/bitda-dango-input.webp",
-    "model": "assets/ai/bitda-dango.glb",
+    "input": "assets/ai/bitda-cat-input.webp",
+    "model": "assets/ai/bitda-cat.glb",
     "poster": "",
+    "orbit": "0deg 78deg auto",
     "times": {
-      "shape": "7분 12초",
-      "texture": "4분 2초",
-      "rig": "3분 12초"
+      "shape": "6분 33초",
+      "texture": "4분 41초",
+      "rig": "사용 안 함"
     },
-    "note": "2026년 12월 9일, 엔트리 게임 「여우 시집가는 날」의 꼬마 여우신 단고 그림 한 장을 빚다(고품질·자동 리깅)로 만든 실제 결과입니다. 웹에서 빨리 뜨도록 용량만 압축했습니다(8.2MB → 0.96MB)."
+    "note": "2026년 12월 8일, 정면을 바라보는 회색 줄무늬 고양이 그림 한 장을 빚다(고품질)로 만든 실제 결과입니다. 수염과 말린 꼬리까지 형태로 빚어졌습니다. 웹에서 빨리 뜨도록 용량만 압축했습니다(8.4MB → 0.87MB)."
   },
   "photos": [],
   "imagesNote": "2026년 12월 9일 AI Studio(NoobAI-XL)로 만든 실제 결과입니다. 모델이 올라간 뒤 1024px 한 장에 약 10초가 걸렸습니다. 그림에 마우스를 올리면 프롬프트가 보입니다."
