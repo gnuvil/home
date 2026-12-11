@@ -7,12 +7,12 @@
   <meta name="description" content="그누빌은 동아리방의 엔터프라이즈 서버와 Tesla V100 GPU 위에서 서비스를 직접 만들고 운영하며 배우는 개발 동아리입니다.">
   <meta name="theme-color" content="#0a0a0b">
   <meta property="og:title" content="그누빌 · 서버를 직접 굴리는 개발 동아리">
-  <meta property="og:description" content="동아리방 서버와 V100 GPU에서 LLM, 이미지 생성, 2D→3D까지 직접 돌립니다.">
+  <meta property="og:description" content="동아리방 서버에서 LLM, 이미지 생성, 2D→3D, AI 버튜버까지 직접 돌립니다.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="style.css?v=2755e0a4">
+  <link rel="stylesheet" href="style.css?v=a21b45ea">
 </head>
 <body>
   <header class="header">
@@ -133,7 +133,7 @@ GPU     Tesla V100 16GB HBM2</pre></noscript>
             <figcaption class="fig-cap mono"><span>FIG. 2</span>소프트웨어 스택</figcaption>
             <div class="stack">
               <ol class="stack-layers">
-                <li><span class="mono">L5</span><b>서비스</b><em>홈페이지 · 로컬 LLM · AI Studio · 빚다</em></li>
+                <li><span class="mono">L5</span><b>서비스</b><em>홈페이지 · 로컬 LLM · AI Studio · 빚다 · Live2D</em></li>
                 <li><span class="mono">L4</span><b>컨테이너</b><em>Docker 기반 배포</em></li>
                 <li><span class="mono">L3</span><b>GPU 런타임</b><em>CUDA · V100 예약 공유</em></li>
                 <li><span class="mono">L2</span><b>가상화</b><em>Proxmox VE · VM / LXC</em></li>
@@ -169,9 +169,9 @@ GPU     Tesla V100 16GB HBM2</pre></noscript>
         <header class="sec-intro">
           <div>
             <p class="sec-label mono">02 — AI</p>
-            <h2>V100 한 장으로 돌리는<br>세 가지 AI</h2>
+            <h2>동아리 서버에서 돌리는<br>네 가지 AI</h2>
           </div>
-          <p>외부 API를 빌려 쓰지 않습니다. 아래는 전부 동아리방 GPU에서 실제로 나온 결과입니다. 부원은 GPU를 예약해서 차례대로 씁니다.</p>
+          <p>LLM · 이미지 · 3D는 외부 API 없이 동아리방 V100에서, 버튜버는 각자의 브라우저에서 돌아갑니다. 아래는 전부 실제로 돌려서 나온 결과이고, GPU는 부원이 예약해서 차례대로 씁니다.</p>
         </header>
 
         <div class="features">
@@ -250,6 +250,44 @@ GPU     Tesla V100 16GB HBM2</pre></noscript>
               </ol>
             </div>
           </article>
+
+          <!-- 04 AI 버튜버 -->
+          <article class="feature" id="ai-vtuber">
+            <div class="feature-copy">
+              <p class="feature-no mono">04</p>
+              <h3>AI 버튜버 · Live2D</h3>
+              <p class="feature-lede">마스터 이미지 단 한 장이면 됩니다. 파츠 분리부터 리깅까지 AI가 끝낸 Live2D 캐릭터가 웹캠을 따라 고개와 표정을 움직입니다.</p>
+              <dl class="meta-list">
+                <div><dt>입력</dt><dd>정면 마스터 이미지 1장</dd></div>
+                <div><dt>엔진</dt><dd>LangCore Live2D Studio · 공식 Live2D SDK 없이 자체 WebGL2</dd></div>
+                <div><dt>물리</dt><dd>앞머리 · 옆머리 · 귀 · 치마가 따로 흔들리는 진자 물리</dd></div>
+                <div><dt>추적</dt><dd>웹캠 표정값 52가지 · 마이크 립싱크 · 영상은 브라우저 밖으로 안 나감</dd></div>
+              </dl>
+              <a class="member-link mono" href="https://live2d.gnuvil.org">live2d.gnuvil.org <span>부원 로그인 ↗</span></a>
+              <p class="meta-note" id="vtuber-note"></p>
+            </div>
+            <div class="feature-media vt">
+              <figure class="vt-talk">
+                <figcaption class="mono">데스크톱 펫 · 다른 창 위에서 설명하는 중</figcaption>
+                <div class="slot" id="vtuber-talk" data-slot="설명하는 영상" data-hint="assets/ai/vtuber-talk.mp4"></div>
+              </figure>
+              <div class="vt-row">
+                <figure class="vt-studio">
+                  <figcaption class="mono">스튜디오 · 웹캠 얼굴 추적</figcaption>
+                  <div class="slot" id="vtuber-studio" data-slot="스튜디오 영상" data-hint="assets/ai/vtuber-studio.mp4"></div>
+                </figure>
+                <figure class="vt-how">
+                  <figcaption class="mono">만드는 과정</figcaption>
+                  <ol class="vt-steps">
+                    <li><b class="mono">01</b><span><strong>마스터 이미지 1장</strong>정면을 바라보는 캐릭터 그림 한 장에서 시작합니다.</span></li>
+                    <li><b class="mono">02</b><span><strong>AI 파츠 시트</strong>Nano Banana가 같은 캐릭터를 머리카락, 얼굴, 몸으로 나눠 다시 그립니다.</span></li>
+                    <li><b class="mono">03</b><span><strong>41개 파츠</strong>배경을 지우고 원본과 픽셀 단위로 맞춘 투명 조각 41개로 자릅니다.</span></li>
+                    <li><b class="mono">04</b><span><strong>리깅 · 추적</strong>엔진이 조각을 이어 물리로 흔들고, 웹캠 표정을 따라 움직입니다.</span></li>
+                  </ol>
+                </figure>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -269,7 +307,7 @@ GPU     Tesla V100 16GB HBM2</pre></noscript>
           <div class="proj-feature-copy">
             <p class="proj-repo mono">gnuvil/gnuvil-ai-infrastructure</p>
             <h3>Gnuvil AI Infrastructure</h3>
-            <p>GPU 한 장을 여럿이 나눠 쓰는 예약 큐와, 그 위의 LLM · 이미지 생성 · 빚다를 하나로 묶은 동아리 자체 플랫폼. 위 AI 결과물은 모두 이 포털에서 GPU를 예약해 만들었습니다.</p>
+            <p>GPU 한 장을 여럿이 나눠 쓰는 예약 큐와, 그 위의 LLM · 이미지 생성 · 빚다를 하나로 묶은 동아리 자체 플랫폼. 위 LLM · 이미지 · 3D 결과물은 모두 이 포털에서 GPU를 예약해 만들었습니다.</p>
             <p class="tags mono"><span>Python</span><span>Docker</span><span>Ansible</span><span>GPU 예약</span></p>
             <span class="proj-go mono">GitHub에서 보기 ↗</span>
           </div>
@@ -381,7 +419,7 @@ GPU     Tesla V100 16GB HBM2</pre></noscript>
         </div>
         <div>
           <p class="footer-h mono">부원 서비스</p>
-          <a href="https://ai-studio.gnuvil.org">AI Studio</a><a href="https://bitda.gnuvil.org">빚다</a>
+          <a href="https://ai-studio.gnuvil.org">AI Studio</a><a href="https://bitda.gnuvil.org">빚다</a><a href="https://live2d.gnuvil.org">Live2D</a>
         </div>
         <div>
           <p class="footer-h mono">연락</p>
@@ -399,6 +437,6 @@ GPU     Tesla V100 16GB HBM2</pre></noscript>
     {"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
   </script>
   <script type="module" src="model.js?v=0fe32803"></script>
-  <script src="script.js?v=5497cdcf"></script>
+  <script src="script.js?v=8e0a00ea"></script>
 </body>
 </html>

@@ -238,6 +238,43 @@ function fillImage(slot, src, alt, caption) {
   if (caption) slot.tabIndex = 0;
 }
 
+// 영상: 화면에 보일 때만 재생. 누르면 멈추고, 멈춘 영상은 다시 보여도 저절로 켜지지 않는다.
+// "움직임 줄이기" 설정이면 처음부터 멈춘 채로 둔다.
+const PLAY_ICON = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>';
+const PAUSE_ICON = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>';
+function fillVideo(slot, v) {
+  if (!slot || !v || !v.src) return;
+  slot.classList.add("filled");
+  slot.innerHTML = `<video muted loop playsinline preload="none" ${v.poster ? `poster="${esc(v.poster)}"` : ""} aria-label="${esc(v.alt || "")}"><source src="${esc(v.src)}" type="video/mp4"></video><button type="button" class="vt-toggle"></button>`;
+  const video = slot.querySelector("video");
+  const btn = slot.querySelector(".vt-toggle");
+  let userPaused = reduceMotion;
+  const sync = () => {
+    btn.innerHTML = video.paused ? PLAY_ICON : PAUSE_ICON;
+    btn.setAttribute("aria-label", video.paused ? "영상 재생" : "영상 일시정지");
+    slot.classList.toggle("user-paused", video.paused && userPaused);
+  };
+  const toggle = () => {
+    userPaused = !video.paused;
+    if (userPaused) video.pause(); else video.play().catch(() => {});
+    sync();
+  };
+  video.addEventListener("play", sync);
+  video.addEventListener("pause", sync);
+  video.addEventListener("click", toggle);
+  btn.addEventListener("click", toggle);
+  sync();
+  if (!("IntersectionObserver" in window)) {
+    if (!userPaused) video.play().catch(() => {});
+    return;
+  }
+  new IntersectionObserver((entries) => {
+    const visible = entries.some((e) => e.isIntersecting);
+    if (visible && !userPaused) video.play().catch(() => {});
+    else if (!visible && !video.paused) video.pause();
+  }, { threshold: 0.25 }).observe(slot);
+}
+
 let modelViewerLoading = null;
 function loadModelViewer() {
   if (!modelViewerLoading) {
@@ -304,6 +341,12 @@ async function fillShowcase() {
     if (el) el.textContent = v;
   }
   if (b.note) $("#bitda-note").textContent = b.note;
+
+  // AI 버튜버
+  const vt = data.vtuber || {};
+  fillVideo($("#vtuber-talk"), vt.talk);
+  fillVideo($("#vtuber-studio"), vt.studio);
+  if (vt.note) $("#vtuber-note").textContent = vt.note;
 
   // 동아리방 사진
   // 사진이 있을 때만 동아리방 섹션과 메뉴를 보여 준다
