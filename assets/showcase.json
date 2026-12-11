@@ -22,6 +22,7 @@
       "prompt": "scenery, mountain, lake, aurora, starry sky, night, reflection, pine tree, snow"
     }
   ],
+  "imagesNote": "2026년 12월 9일 AI Studio(NoobAI-XL)로 만든 실제 결과입니다. 모델이 올라간 뒤 1024px 한 장에 약 10초가 걸렸습니다. 그림에 마우스를 올리면 프롬프트가 보입니다.",
   "bitda": {
     "input": "assets/ai/bitda-cat-input.webp",
     "model": "assets/ai/bitda-cat.glb",
@@ -34,6 +35,18 @@
     },
     "note": "2026년 12월 8일, 정면을 바라보는 회색 줄무늬 고양이 그림 한 장을 빚다(고품질)로 만든 실제 결과입니다. 수염과 말린 꼬리까지 형태로 빚어졌습니다. 웹에서 빨리 뜨도록 용량만 압축했습니다(8.4MB → 0.87MB)."
   },
-  "photos": [],
-  "imagesNote": "2026년 12월 9일 AI Studio(NoobAI-XL)로 만든 실제 결과입니다. 모델이 올라간 뒤 1024px 한 장에 약 10초가 걸렸습니다. 그림에 마우스를 올리면 프롬프트가 보입니다."
+  "vtuber": {
+    "talk": {
+      "src": "assets/ai/vtuber-talk.mp4",
+      "poster": "assets/ai/vtuber-talk.webp",
+      "alt": "AI로 만든 Live2D 캐릭터가 다른 창 위에 떠서 Standalone 방식과 inetd 방식의 차이를 그린 도식 옆에서 말하는 장면"
+    },
+    "studio": {
+      "src": "assets/ai/vtuber-studio.mp4",
+      "poster": "assets/ai/vtuber-studio.webp",
+      "alt": "웹캠 얼굴 추적을 따라 캐릭터가 고개를 기울이고 윙크하는 스튜디오 화면. 왼쪽 아래 작은 창에는 얼굴 대신 추적 점만 보인다"
+    },
+    "note": "2026년 12월 11일에 녹화한 실제 화면입니다. 웹캠 앞에는 그누빌 회장이 앉았고, 얼굴 대신 점만 보이는 '포인트만' 모드로 찍었습니다. 엔진은 오픈소스 LangCore Live2D Studio(AGPL-3.0)를 동아리 서버에 올려 쓰고, 캐릭터는 동아리원이 마스터 이미지 한 장으로 새로 만들었습니다. 영상은 필요한 부분만 잘라 압축했습니다(3.8MB → 0.77MB)."
+  },
+  "photos": []
 }

@@ -37,7 +37,7 @@ img { display: block; max-width: 100%; }
 .mono { font-family: var(--mono); font-feature-settings: "calt" 0; }
 /* 고정폭 글꼴의 넓은 띄어쓰기 때문에 한글 라벨이 벌어져 보이지 않게 */
 .kicker, .sec-label, .stackbar-title, .fig-cap, .fig-foot, .footer-h, .io figcaption,
-.term-hint, .proj-go, .steps, .member-link, .cmd-out, .status, .footer-bottom, .proj-shot figcaption { word-spacing: -0.3em; }
+.vt figcaption, .term-hint, .proj-go, .steps, .member-link, .cmd-out, .status, .footer-bottom, .proj-shot figcaption { word-spacing: -0.3em; }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
 
@@ -519,6 +519,32 @@ img { display: block; max-width: 100%; }
 .steps li + li { border-left: 1px solid var(--line); }
 .steps b { font-weight: 500; color: var(--text-2); }
 
+/* AI 버튜버: 위에 넓은 강연 영상, 아래에 스튜디오 영상과 만드는 과정 */
+.vt figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.vt figcaption { font-size: 0.72rem; color: var(--muted); }
+.vt-row { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px; margin-top: 18px; }
+#vtuber-talk { aspect-ratio: 16 / 9; min-height: 0; }
+#vtuber-studio { aspect-ratio: 5 / 6; min-height: 0; }
+.slot.filled video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+#vtuber-talk.filled { background: #0f0e11; }
+.vt-toggle {
+  position: absolute; right: 10px; bottom: 10px;
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(10, 10, 11, 0.62); color: var(--text);
+  display: grid; place-items: center; cursor: pointer;
+  opacity: 0; transition: opacity 0.2s;
+}
+.vt-toggle svg { width: 12px; height: 12px; fill: currentColor; }
+.slot.filled:hover .vt-toggle, .vt-toggle:focus-visible, .slot.user-paused .vt-toggle { opacity: 1; }
+@media (hover: none) { .vt-toggle { opacity: 1; } }
+.vt-how { height: 100%; }
+.vt-steps { flex: 1; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; }
+.vt-steps li { flex: 1; display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-content: center; padding: 14px 16px; }
+.vt-steps li + li { border-top: 1px solid var(--line); }
+.vt-steps b { font-size: 0.72rem; font-weight: 500; color: var(--accent); line-height: 1.7; }
+.vt-steps strong { display: block; margin-bottom: 3px; font-size: 0.9rem; font-weight: 600; color: var(--text); }
+.vt-steps span { font-size: 0.8rem; line-height: 1.55; color: var(--muted); }
+
 /* ───────── projects ───────── */
 .proj-feature {
   display: grid;
@@ -736,6 +762,7 @@ img { display: block; max-width: 100%; }
   .io .slot, .io model-viewer { min-height: 280px; }
   #llm-media .slot.filled { height: 460px; }
   .steps { grid-template-columns: 1fr; }
+  .vt-row { grid-template-columns: 1fr; }
   .steps li + li { border-left: 0; border-top: 1px solid var(--line); }
 
   .proj-list { grid-template-columns: 1fr; }
