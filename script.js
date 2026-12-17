@@ -275,6 +275,58 @@ function fillVideo(slot, v) {
   }, { threshold: 0.25 }).observe(slot);
 }
 
+// 그림 편집 캐러셀: 슬라이드 = 입력 두 장(캐릭터 + 옷) → 결과. 버튼·스와이프·좌우 화살표로 넘긴다.
+function fillEdits(e) {
+  const box = $("#image-edits");
+  const items = (e && e.items) || [];
+  if (!box || !items.length) return;
+  const track = $("#edits-track");
+  const count = $("#edits-count");
+  const promptEl = $("#edits-prompt");
+  const [prev, next] = box.querySelectorAll(".edits-btn");
+  track.innerHTML = items.map((it, i) => `
+    <figure class="edit-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${items.length}: ${esc(it.label)}">
+      <div class="edit-ins">
+        <figure class="edit-pic"><img src="${esc(it.source || e.source)}" alt="입력 그림 1: 원래 캐릭터" loading="lazy"><figcaption class="mono">그림 1 · 캐릭터</figcaption></figure>
+        <figure class="edit-pic"><img src="${esc(it.ref)}" alt="입력 그림 2: ${esc(it.label)}" loading="lazy"><figcaption class="mono">그림 2 · 옷</figcaption></figure>
+      </div>
+      <span class="edit-arrow mono" aria-hidden="true">→</span>
+      <figure class="edit-pic edit-out"><img src="${esc(it.result)}" alt="결과: ${esc(it.label)} 차림의 캐릭터" loading="lazy"><figcaption class="mono">결과 · ${esc(it.label)}</figcaption></figure>
+    </figure>`).join("");
+  let index = 0;
+  let lockUntil = 0; // a button/key scroll is animating: don't read its halfway position
+  const show = (i) => {
+    index = i;
+    count.textContent = `${i + 1} / ${items.length}`;
+    prev.disabled = i === 0;
+    next.disabled = i === items.length - 1;
+    promptEl.innerHTML = `<b>프롬프트</b> ${esc(items[i].prompt || e.prompt || "")}${items[i].time ? ` · ${esc(items[i].time)}` : ""}`;
+  };
+  const go = (i) => {
+    const t = Math.max(0, Math.min(items.length - 1, i));
+    lockUntil = Date.now() + 900;
+    track.scrollTo({ left: t * track.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
+    show(t);
+  };
+  prev.addEventListener("click", () => go(index - 1));
+  next.addEventListener("click", () => go(index + 1));
+  track.addEventListener("keydown", (ev) => {
+    if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") { ev.preventDefault(); go(index + (ev.key === "ArrowRight" ? 1 : -1)); }
+  });
+  let scrollTimer;
+  track.addEventListener("scroll", () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      if (Date.now() < lockUntil) return;
+      const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      if (i !== index) show(i);
+    }, 120);
+  }, { passive: true });
+  if (e.note) $("#edits-note").textContent = e.note;
+  show(0);
+  box.hidden = false;
+}
+
 let modelViewerLoading = null;
 function loadModelViewer() {
   if (!modelViewerLoading) {
@@ -307,6 +359,7 @@ async function fillShowcase() {
   const slots = document.querySelectorAll("#image-gallery .slot");
   (data.images || []).forEach((img, i) => fillImage(slots[i], img.src, img.prompt, img.prompt));
   if (data.imagesNote) $("#image-note").textContent = data.imagesNote;
+  fillEdits(data.edits);
 
   // 빚다
   const b = data.bitda || {};

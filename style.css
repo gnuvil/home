@@ -506,6 +506,37 @@ img { display: block; max-width: 100%; }
 }
 .gallery .slot:hover .cap, .gallery .slot:focus-within .cap { opacity: 1; }
 
+/* 그림 편집 캐러셀: 왼쪽에 입력 두 장(캐릭터 + 옷), 오른쪽에 결과 */
+.edits { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.edits-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.edits-title { margin: 0; font-size: 0.72rem; color: var(--muted); }
+.edits-nav { display: flex; align-items: center; gap: 8px; }
+.edits-count { min-width: 44px; text-align: center; font-size: 0.72rem; color: var(--dim); }
+.edits-btn {
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--text-2);
+  display: grid; place-items: center; cursor: pointer; transition: border-color 0.2s, color 0.2s;
+}
+.edits-btn:hover { border-color: #45454d; color: var(--text); }
+.edits-btn:disabled { opacity: 0.35; cursor: default; }
+.edits-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.edits-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 8px; outline-offset: 4px; }
+.edits-track::-webkit-scrollbar { display: none; }
+.edit-slide {
+  flex: 0 0 100%; scroll-snap-align: start; margin: 0;
+  display: grid; grid-template-columns: minmax(0, 164px) 22px minmax(0, 328px); gap: 10px; align-items: center; justify-content: center;
+}
+.edit-ins { display: grid; grid-template-rows: 1fr 1fr; gap: 10px; }
+.edit-pic { position: relative; margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+.edit-pic img { display: block; width: 100%; aspect-ratio: 832 / 1216; object-fit: cover; }
+.edit-pic figcaption {
+  position: absolute; left: 6px; top: 6px; padding: 3px 7px; border-radius: 999px;
+  background: rgba(10, 10, 11, 0.72); color: var(--text-2); font-size: 0.66rem; word-spacing: -0.3em;
+}
+.edit-out figcaption { background: var(--accent); color: #04140b; }
+.edit-arrow { text-align: center; color: var(--dim); font-size: 0.9rem; }
+.edits-prompt { margin: 12px 0 0; font-size: 0.72rem; line-height: 1.6; color: var(--dim); }
+.edits-prompt b { font-weight: 500; color: var(--text-2); }
+
 .io { display: grid; grid-template-columns: minmax(0, 0.8fr) 28px minmax(0, 1.2fr); gap: 12px; align-items: stretch; }
 .io figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .io figcaption { font-size: 0.72rem; color: var(--muted); display: flex; justify-content: space-between; }
@@ -762,6 +793,9 @@ img { display: block; max-width: 100%; }
   .io .slot, .io model-viewer { min-height: 280px; }
   #llm-media .slot.filled { height: 460px; }
   .steps { grid-template-columns: 1fr; }
+  .edit-slide { grid-template-columns: minmax(0, 328px); gap: 8px; }
+  .edit-ins { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+  .edit-arrow { transform: rotate(90deg); }
   .vt-row { grid-template-columns: 1fr; }
   .steps li + li { border-left: 0; border-top: 1px solid var(--line); }
 
