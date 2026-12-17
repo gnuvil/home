@@ -23,6 +23,82 @@
     }
   ],
   "imagesNote": "2026년 12월 9일 AI Studio(NoobAI-XL)로 만든 실제 결과입니다. 모델이 올라간 뒤 1024px 한 장에 약 10초가 걸렸습니다. 그림에 마우스를 올리면 프롬프트가 보입니다.",
+  "edits": {
+    "prompt": "Replace the clothes of the girl in Picture 1 with the whole outfit from Picture 2. Keep her face, hair, pose, hands, shoes and the plain white background exactly the same. There is only one person: do not add the mannequin or any person from Picture 2.",
+    "items": [
+      {
+        "source": "assets/ai/edit-char1.webp",
+        "ref": "assets/ai/edit-ref-greyhood.webp",
+        "result": "assets/ai/edit-c1-greyhood.webp",
+        "label": "회색 크롭 후드",
+        "time": "4분 26초"
+      },
+      {
+        "source": "assets/ai/edit-char1.webp",
+        "ref": "assets/ai/edit-ref-blackhood.webp",
+        "result": "assets/ai/edit-c1-blackhood.webp",
+        "label": "검은 컷아웃 후드",
+        "time": "8분 8초"
+      },
+      {
+        "source": "assets/ai/edit-char1.webp",
+        "ref": "assets/ai/edit-ref-sweater.webp",
+        "result": "assets/ai/edit-c1-sweater.webp",
+        "label": "하늘색 오프숄더 니트",
+        "time": "6분 22초"
+      },
+      {
+        "source": "assets/ai/edit-char1.webp",
+        "ref": "assets/ai/edit-ref-maid.webp",
+        "result": "assets/ai/edit-c1-maid.webp",
+        "label": "하늘색 메이드 원피스",
+        "time": "5분 25초"
+      },
+      {
+        "source": "assets/ai/edit-char1.webp",
+        "ref": "assets/ai/edit-ref-coat.webp",
+        "result": "assets/ai/edit-c1-coat.webp",
+        "label": "검은 하이넥 코트",
+        "time": "4분 32초"
+      },
+      {
+        "source": "assets/ai/edit-char2.webp",
+        "ref": "assets/ai/edit-ref-greyhood.webp",
+        "result": "assets/ai/edit-c2-greyhood.webp",
+        "label": "회색 크롭 후드",
+        "time": "4분 25초"
+      },
+      {
+        "source": "assets/ai/edit-char2.webp",
+        "ref": "assets/ai/edit-ref-blackhood.webp",
+        "result": "assets/ai/edit-c2-blackhood.webp",
+        "label": "검은 컷아웃 후드",
+        "time": "4분 9초"
+      },
+      {
+        "source": "assets/ai/edit-char2.webp",
+        "ref": "assets/ai/edit-ref-sweater.webp",
+        "result": "assets/ai/edit-c2-sweater.webp",
+        "label": "하늘색 오프숄더 니트",
+        "time": "4분 35초"
+      },
+      {
+        "source": "assets/ai/edit-char2.webp",
+        "ref": "assets/ai/edit-ref-maid.webp",
+        "result": "assets/ai/edit-c2-maid.webp",
+        "label": "하늘색 메이드 원피스",
+        "time": "5분 2초"
+      },
+      {
+        "source": "assets/ai/edit-char2.webp",
+        "ref": "assets/ai/edit-ref-coat.webp",
+        "result": "assets/ai/edit-c2-coat.webp",
+        "label": "검은 하이넥 코트",
+        "time": "4분 38초"
+      }
+    ],
+    "note": "2026년 12월 17일 AI Studio에서 실제로 만든 결과입니다. 캐릭터 두 명은 NoobAI-XL과 Illustrious-XL로 따로 그렸고(손·얼굴 보정 사용), 옷 사진을 그림 2로 넣어 Qwen-Image-Edit 2511(빠른 편집 4단계)로 옷 5벌을 두 캐릭터에게 모두 입혔습니다. 한 장에 4~8분이 걸렸습니다. 옷 사진은 참고용으로 모은 상품 이미지입니다. 좌우로 넘겨 보세요."
+  },
   "bitda": {
     "input": "assets/ai/bitda-cat-input.webp",
     "model": "assets/ai/bitda-cat.glb",

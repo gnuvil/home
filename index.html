@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="style.css?v=a21b45ea">
+  <link rel="stylesheet" href="style.css?v=491e6f30">
 </head>
 <body>
   <header class="header">
@@ -200,7 +200,7 @@ GPU     Tesla V100 16GB HBM2</pre></noscript>
               <h3>AI 이미지 생성</h3>
               <p class="feature-lede">프롬프트 한 줄에서 그림까지. 업스케일과 LoRA 스타일도 지원합니다.</p>
               <dl class="meta-list">
-                <div><dt>기능</dt><dd>텍스트→이미지 · 업스케일 · LoRA</dd></div>
+                <div><dt>기능</dt><dd>텍스트→이미지 · 그림 편집 · 업스케일 · LoRA</dd></div>
                 <div><dt>운영</dt><dd>작업 큐와 갤러리 · 디스코드 봇 연동</dd></div>
                 <div><dt>실험 중</dt><dd>짧은 영상 생성</dd></div>
               </dl>
@@ -214,6 +214,19 @@ GPU     Tesla V100 16GB HBM2</pre></noscript>
                 <div class="slot" data-slot="생성 이미지 3" data-hint="assets/ai/image-3.jpg"></div>
                 <div class="slot" data-slot="생성 이미지 4" data-hint="assets/ai/image-4.jpg"></div>
               </div>
+              <section class="edits" id="image-edits" aria-labelledby="edits-title" hidden>
+                <div class="edits-head">
+                  <p class="edits-title mono" id="edits-title">그림 편집 · Qwen-Image-Edit</p>
+                  <div class="edits-nav">
+                    <button type="button" class="edits-btn" data-dir="-1" aria-label="이전 예시"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+                    <span class="edits-count mono" id="edits-count" aria-live="polite"></span>
+                    <button type="button" class="edits-btn" data-dir="1" aria-label="다음 예시"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+                  </div>
+                </div>
+                <div class="edits-track" id="edits-track" tabindex="0" aria-label="그림 편집 예시. 좌우로 넘겨 볼 수 있습니다."></div>
+                <p class="edits-prompt mono" id="edits-prompt"></p>
+                <p class="meta-note" id="edits-note"></p>
+              </section>
             </div>
           </article>
 
@@ -437,6 +450,6 @@ GPU     Tesla V100 16GB HBM2</pre></noscript>
     {"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
   </script>
   <script type="module" src="model.js?v=0fe32803"></script>
-  <script src="script.js?v=8e0a00ea"></script>
+  <script src="script.js?v=66ebdc0c"></script>
 </body>
 </html>
